@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f766e"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>WortTrainer | German vocabulary</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#172b3a;font:16px system-ui,sans-serif}main{max-width:1050px;margin:35px auto;padding:20px}h1{margin:0;font-size:30px}p{color:#64748b}header{display:flex;justify-content:space-between;align-items:center;gap:10px}small{color:#64748b}button,select{font:inherit;border:1px solid #cbd5e1;border-radius:12px;padding:12px 16px;background:white;color:#172b3a;cursor:pointer}button:hover{background:#e2e8f0}button:focus-visible{outline:3px solid #14b8a6}.filters,.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.card{background:white;border:1px solid #dbe3eb;border-radius:24px;padding:32px 20px;text-align:center;min-height:310px;box-shadow:0 12px 30px #18334b0b}.word{font-size:clamp(28px,7vw,48px);font-weight:700;margin:34px 0 12px;overflow-wrap:anywhere}.meaning{font-size:25px;color:#0f766e;min-height:65px;margin:22px 0}.primary{background:#0f766e;color:white;border-color:#0f766e}.primary:hover{background:#115e59}.actions button{flex:1}.bar{height:8px;border-radius:10px;background:#dbe3eb;overflow:hidden}.bar i{display:block;background:#0f766e;height:100%}.tag{display:inline-block;background:#e6f5f2;color:#0f766e;border-radius:10px;padding:6px 12px;font-weight:600}footer{font-size:13px;color:#64748b;line-height:1.5}#notice{min-height:22px;color:#9a3412} @media(max-width:500px){main{margin:0 auto;padding:16px}.card{padding:25px 12px}}
+.bilingual{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left;margin:24px 0}.language{border:1px solid #dbe3eb;border-radius:16px;padding:20px;min-width:0;background:#f8fafc}.language.english{background:#f0fdfa}.language .word{font-size:clamp(22px,3.5vw,36px);margin:14px 0;min-height:50px}.language .meaning{font-size:clamp(22px,3.5vw,36px);font-weight:700;min-height:50px;margin:14px 0;overflow-wrap:anywhere}.sentence{font-size:20px;line-height:1.55;min-height:90px;overflow-wrap:anywhere}.language hr{border:0;border-top:1px solid #dbe3eb;margin:20px 0}.language button{padding:8px 12px;font-size:14px}.language small{display:block;text-transform:uppercase;letter-spacing:.08em}.language .sentence{white-space:pre-wrap}@media(max-width:620px){.bilingual{grid-template-columns:1fr;gap:10px}.language{padding:16px}.sentence{min-height:0}.language .word,.language .meaning{min-height:0}} .audio-speed{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0 0}.audio-speed button{padding:8px 14px}.audio-speed button[aria-pressed="true"]{background:#0f766e;color:white;border-color:#0f766e}@media(max-width:620px){main{padding:12px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}header{flex-wrap:wrap}.actions button,#reveal{min-height:48px}#reveal{width:100%}.audio-speed button{min-height:44px}.card{padding:16px 10px}.filters select{flex:1}input[type=file]{max-width:100%}} </style><main><header><div><h1>WortTrainer</h1><p>German vocabulary · A1–B2</p></div><span class="tag" id="edition">Loading vocabulary</span></header><section style="background:white;border:1px solid #dbe3eb;border-radius:16px;padding:16px;margin:16px 0"><strong id="loadstatus" role="status">Loading the full A1–B2 vocabulary database…</strong><div class="actions"><button id="loadfull">Load full vocabulary online</button><label style="align-self:center">Import CSV <input id="csv" type="file" accept=".csv,text/csv"></label></div><small>If automatic loading fails, <a href="https://raw.githubusercontent.com/hasharmujahid/deutsch-karten/main/out/german_vocab_a1_c2.csv" target="_blank" rel="noopener">download the source CSV</a> (Ctrl+S if it opens as text), then choose it above. <a href="https://github.com/hasharmujahid/deutsch-karten/blob/main/LICENCE-DATA.md" target="_blank" rel="noopener">Source and licences</a>.</small></section><div class="filters"><select id="level" aria-label="Level"><option>All levels</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option></select><select id="mode" aria-label="Study mode"><option value="all">All words</option><option value="review">Needs practice</option><option value="new">Not mastered</option></select><button id="shuffle">⟳ Shuffle</button></div><p id="stats"></p><div class="bar"><i id="progress"></i></div><p id="position"></p><section class="card"><span class="tag" id="tag"></span><div class="audio-speed" role="group" aria-label="German pronunciation speed"><span>🔊 Pronunciation speed:</span><button type="button" data-speed="0.5" aria-pressed="false">0.5× Slow</button><button type="button" data-speed="1" aria-pressed="true">1× Normal</button><button type="button" data-speed="1.5" aria-pressed="false">1.5× Fast</button></div><div class="bilingual"><div class="language" lang="de"><small>German word</small><div class="word" id="word"></div><button id="speak" aria-label="Play German word">🔊 Listen to word</button><hr><small>German example sentence</small><p class="sentence" id="sentenceDE"></p><button id="speakSentence">🔊 Listen to sentence</button></div><div class="language english"><small>English word meaning</small><div class="meaning" id="meaning" aria-live="polite"></div><hr><small>English sentence translation</small><p class="sentence" id="sentenceEN" aria-live="polite"></p></div></div><button class="primary" id="reveal">Show English translations</button></section><div class="actions"><button id="prev">← Previous</button><button id="next" class="primary">Next →</button></div><div class="actions"><button id="again">↻ Practice again</button><button id="known">✓ I know this</button></div><p id="notice" role="status"></p><footer>Space: reveal · Right/left arrow: next/previous · L: listen. Progress is stored locally when your browser allows it. Level labels are approximate. Audio uses your device's German text-to-speech voice. Vocabulary source: Deutsch Karten (community dataset). Level assignments and translations are not independently verified. The starter deck remains available if importing fails; its sample sentences are written for this trainer. Imported examples come from the source CSV; missing examples are explicitly marked. Reimport the CSV to upgrade older cached vocabulary.</footer></main><script>
+const raw=`A1|das Haus|house|Das Haus ist groß.|The house is big.
+A1|die Wohnung|apartment|Meine Wohnung ist klein.|My apartment is small.
+A1|der Tisch|table|Der Tisch steht am Fenster.|The table is by the window.
+A1|das Wasser|water|Ich trinke Wasser.|I drink water.
+A1|das Brot|bread|Das Brot ist frisch.|The bread is fresh.
+A1|die Familie|family|Meine Familie wohnt in Berlin.|My family lives in Berlin.
+A1|der Freund|friend|Mein Freund kommt heute.|My friend is coming today.
+A1|die Arbeit|work|Die Arbeit beginnt um acht Uhr.|Work starts at eight.
+A1|die Schule|school|Die Schule ist in der Nähe.|The school is nearby.
+A1|der Bahnhof|train station|Wir treffen uns am Bahnhof.|We meet at the train station.
+A1|die Frage|question|Ich habe eine Frage.|I have a question.
+A1|die Antwort|answer|Die Antwort ist richtig.|The answer is correct.
+A1|kommen|to come|Wann kommst du nach Hause?|When are you coming home?
+A1|gehen|to go|Ich gehe zum Supermarkt.|I am going to the supermarket.
+A1|essen|to eat|Wir essen zusammen.|We eat together.
+A1|trinken|to drink|Sie trinkt Kaffee.|She drinks coffee.
+A1|schlafen|to sleep|Ich schlafe acht Stunden.|I sleep eight hours.
+A1|kaufen|to buy|Er kauft ein Fahrrad.|He buys a bicycle.
+A1|lernen|to learn|Ich lerne Deutsch.|I am learning German.
+A1|sprechen|to speak|Wir sprechen Deutsch.|We speak German.
+A1|besuchen|to visit|Ich besuche meine Eltern.|I visit my parents.
+A1|bezahlen|to pay|Kann ich mit Karte bezahlen?|Can I pay by card?
+A1|bekommen|to receive|Ich bekomme eine Nachricht.|I receive a message.
+A1|heute|today|Heute arbeite ich nicht.|I am not working today.
+A1|morgen|tomorrow|Morgen habe ich frei.|I have tomorrow off.
+A2|die Erfahrung|experience|Ich habe Erfahrung mit dieser Arbeit.|I have experience with this work.
+A2|die Einladung|invitation|Danke für die Einladung.|Thank you for the invitation.
+A2|die Unterkunft|accommodation|Wir suchen eine günstige Unterkunft.|We are looking for affordable accommodation.
+A2|die Umgebung|surroundings|Die Umgebung ist sehr ruhig.|The surroundings are very quiet.
+A2|die Gesundheit|health|Sport ist gut für die Gesundheit.|Exercise is good for your health.
+A2|der Termin|appointment|Ich habe morgen einen Termin.|I have an appointment tomorrow.
+A2|die Nachricht|message|Hast du meine Nachricht gelesen?|Did you read my message?
+A2|die Ausbildung|vocational training|Sie macht eine Ausbildung zur Köchin.|She is training to become a cook.
+A2|der Unterschied|difference|Was ist der Unterschied?|What is the difference?
+A2|die Möglichkeit|possibility|Es gibt noch eine andere Möglichkeit.|There is another possibility.
+A2|beantworten|to answer something|Kannst du meine Frage beantworten?|Can you answer my question?
+A2|sich bedanken|to thank|Ich bedanke mich bei dir für deine Hilfe.|I thank you for your help.
+A2|bedeuten|to mean|Was bedeutet dieses Wort?|What does this word mean?
+A2|beschreiben|to describe|Kannst du den Weg beschreiben?|Can you describe the way?
+A2|bestellen|to order|Wir bestellen eine Pizza.|We order a pizza.
+A2|benutzen|to use|Darf ich dein Handy benutzen?|May I use your phone?
+A2|beginnen|to begin|Der Kurs beginnt am Montag.|The course starts on Monday.
+A2|behalten|to keep|Du kannst das Buch behalten.|You can keep the book.
+A2|sich beeilen|to hurry|Wir müssen uns beeilen.|We have to hurry.
+A2|sich beschweren|to complain|Er beschwert sich über den Lärm.|He complains about the noise.
+A2|sich bewerben|to apply|Ich bewerbe mich um eine Stelle.|I am applying for a job.
+A2|vereinbaren|to arrange|Wir vereinbaren einen Termin.|We arrange an appointment.
+A2|vergessen|to forget|Ich habe meinen Schlüssel vergessen.|I forgot my key.
+A2|zufrieden|satisfied|Ich bin mit dem Ergebnis zufrieden.|I am satisfied with the result.
+A2|gemeinsam|together|Wir lernen gemeinsam Deutsch.|We learn German together.
+B1|beachten|to pay attention to|Bitte beachten Sie die Regeln.|Please observe the rules.
+B1|bearbeiten|to edit; process|Ich bearbeite die Datei.|I edit the file.
+B1|beobachten|to observe|Wir beobachten das Wetter.|We observe the weather.
+B1|beeinflussen|to influence|Das Wetter beeinflusst meine Stimmung.|The weather influences my mood.
+B1|beurteilen|to assess|Wie beurteilen Sie die Situation?|How do you assess the situation?
+B1|bewerten|to evaluate|Wir bewerten die Ergebnisse.|We evaluate the results.
+B1|begründen|to justify|Kannst du deine Entscheidung begründen?|Can you justify your decision?
+B1|berücksichtigen|to take into account|Wir müssen die Kosten berücksichtigen.|We must take the costs into account.
+B1|beantragen|to apply for|Ich möchte ein Visum beantragen.|I would like to apply for a visa.
+B1|besprechen|to discuss|Wir besprechen das Problem morgen.|We will discuss the problem tomorrow.
+B1|bestätigen|to confirm|Bitte bestätigen Sie den Termin.|Please confirm the appointment.
+B1|sich beteiligen|to participate|Sie beteiligt sich an dem Projekt.|She participates in the project.
+B1|sich beschäftigen|to deal with|Ich beschäftige mich mit diesem Thema.|I am dealing with this topic.
+B1|sich bemühen|to make an effort|Er bemüht sich um eine Lösung.|He is making an effort to find a solution.
+B1|vermeiden|to avoid|Wir wollen Fehler vermeiden.|We want to avoid mistakes.
+B1|verhindern|to prevent|Die Maßnahme soll Unfälle verhindern.|The measure is intended to prevent accidents.
+B1|feststellen|to establish; determine|Wir haben einen Fehler festgestellt.|We identified an error.
+B1|durchführen|to carry out|Wir führen einen Test durch.|We carry out a test.
+B1|die Voraussetzung|prerequisite|Deutschkenntnisse sind eine wichtige Voraussetzung.|German skills are an important prerequisite.
+B1|die Verantwortung|responsibility|Ich übernehme die Verantwortung.|I take responsibility.
+B1|die Entscheidung|decision|Das war eine schwierige Entscheidung.|That was a difficult decision.
+B1|die Herausforderung|challenge|Die Aufgabe ist eine große Herausforderung.|The task is a major challenge.
+B1|zuverlässig|reliable|Meine Kollegin ist sehr zuverlässig.|My colleague is very reliable.
+B1|selbstständig|independent|Er arbeitet selbstständig.|He works independently.
+B1|allerdings|however|Das ist möglich, allerdings sehr teuer.|That is possible, but very expensive.
+B2|bewältigen|to cope with|Sie hat die schwierige Situation bewältigt.|She coped with the difficult situation.
+B2|befürworten|to endorse|Ich befürworte diesen Vorschlag.|I support this proposal.
+B2|beeinträchtigen|to impair|Lärm kann den Schlaf beeinträchtigen.|Noise can impair sleep.
+B2|beheben|to resolve; fix|Wir müssen den Fehler beheben.|We must fix the error.
+B2|begünstigen|to favour; facilitate|Gutes Wetter begünstigt das Wachstum.|Good weather promotes growth.
+B2|belegen|to substantiate|Die Daten belegen diese Aussage.|The data substantiate this statement.
+B2|bestreiten|to dispute; deny|Er bestreitet die Vorwürfe.|He denies the allegations.
+B2|bewilligen|to approve; grant|Die Behörde hat den Antrag bewilligt.|The authority approved the application.
+B2|gewährleisten|to ensure|Wir müssen die Sicherheit gewährleisten.|We must ensure safety.
+B2|nachvollziehen|to understand; follow|Ich kann deine Entscheidung nachvollziehen.|I can understand your decision.
+B2|veranschaulichen|to illustrate|Die Grafik veranschaulicht das Ergebnis.|The graphic illustrates the result.
+B2|voraussetzen|to presuppose; require|Diese Aufgabe setzt Erfahrung voraus.|This task requires experience.
+B2|einschränken|to restrict|Die Regeln schränken unsere Möglichkeiten ein.|The rules restrict our options.
+B2|die Auswirkung|impact; effect|Die Auswirkungen sind noch unklar.|The effects are still unclear.
+B2|die Maßnahme|measure; action|Die Stadt plant neue Maßnahmen.|The city is planning new measures.
+B2|die Nachhaltigkeit|sustainability|Nachhaltigkeit spielt eine wichtige Rolle.|Sustainability plays an important role.
+B2|die Schlussfolgerung|conclusion|Diese Schlussfolgerung ist überzeugend.|This conclusion is convincing.
+B2|die Auseinandersetzung|dispute; engagement|Es kam zu einer heftigen Auseinandersetzung.|A heated dispute arose.
+B2|die Erkenntnis|insight; finding|Die Studie liefert neue Erkenntnisse.|The study provides new insights.
+B2|die Vorgehensweise|approach; procedure|Wir müssen unsere Vorgehensweise ändern.|We must change our approach.
+B2|ausschlaggebend|decisive|Der Preis war ausschlaggebend.|The price was decisive.
+B2|nachhaltig|sustainable|Wir möchten nachhaltig bauen.|We want to build sustainably.
+B2|umstritten|controversial|Die Entscheidung ist umstritten.|The decision is controversial.
+B2|dennoch|nevertheless|Es regnete, dennoch gingen wir spazieren.|It was raining; nevertheless, we went for a walk.
+B2|demzufolge|consequently|Die Kosten sind gestiegen, demzufolge müssen wir sparen.|Costs have risen; consequently, we must save money.`;
+let words=raw.split('\n').map((s,id)=>{const [level,de,en,example_de,example_en]=s.split('|');return{id,level,de,en,example_de,example_en}});const $=id=>document.getElementById(id);let ratings={};try{ratings=JSON.parse(localStorage.getItem('worttrainer-v1')||'{}')}catch{}let audioSpeed=1;try{const saved=Number(localStorage.getItem('worttrainer-audio-speed'));if([0.5,1,1.5].includes(saved))audioSpeed=saved}catch{}const speedButtons=[...document.querySelectorAll('[data-speed]')];function syncSpeed(){speedButtons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.speed)===audioSpeed)))}speedButtons.forEach(b=>b.onclick=()=>{audioSpeed=Number(b.dataset.speed);syncSpeed();if('speechSynthesis' in window)speechSynthesis.cancel();try{localStorage.setItem('worttrainer-audio-speed',String(audioSpeed))}catch{}});syncSpeed();let deck=[],idx=0,shown=false;function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function reset(){deck=shuffle(words.filter(w=>($('level').value==='All levels'||w.level===$('level').value)&&($('mode').value==='all'||($('mode').value==='review'?ratings[w.id]==='review':ratings[w.id]!=='known'))));idx=0;render()}function render(){if('speechSynthesis' in window)speechSynthesis.cancel();shown=false;$('notice').textContent='';const w=deck[idx];const n=words.filter(w=>ratings[w.id]==='known').length;$('stats').textContent=`${words.length} words · ${n} mastered · ${words.filter(w=>ratings[w.id]==='review').length} to review`;$('progress').style.width=100*n/words.length+'%';$('position').textContent=w?`Card ${idx+1} of ${deck.length}`:'No cards in this selection';$('tag').textContent=w?w.level:'Done';$('word').textContent=w?w.de:'Choose another filter';$('meaning').textContent='•••';$('sentenceDE').textContent=w?(w.example_de||'No example sentence available for this entry.') : '';$('sentenceEN').textContent='Hidden — reveal to check your understanding.';$('reveal').textContent='Show English translations';for(const id of ['speak','reveal','again','known','next','prev'])$(id).disabled=!w;$('speakSentence').disabled=!w||!w.example_de}function reveal(){if(!deck[idx])return;shown=!shown;$('meaning').textContent=shown?deck[idx].en+(deck[idx].plural?' · Plural: '+deck[idx].plural:''):'•••';$('sentenceEN').textContent=shown?(deck[idx].example_en||'No sentence translation available.'):'Hidden — reveal to check your understanding.';$('reveal').textContent=shown?'Hide English translations':'Show English translations'}function step(d){if(!deck.length)return;if(d>0&&idx===deck.length-1){const old=deck[idx];shuffle(deck);if(deck.length>1&&deck[0]===old)[deck[0],deck[1]]=[deck[1],deck[0]];idx=0}else idx=(idx+d+deck.length)%deck.length;render()}function speak(sentence=false){if(!deck[idx])return;const spoken=sentence?deck[idx].example_de:deck[idx].de;if(!spoken)return;if(!('speechSynthesis'in window)){$('notice').textContent='Speech is unavailable in this browser.';return}const voices=speechSynthesis.getVoices(),v=voices.find(v=>v.lang==='de-DE')||voices.find(v=>v.lang.startsWith('de'));const u=new SpeechSynthesisUtterance(spoken);u.lang='de-DE';u.rate=audioSpeed;if(v)u.voice=v;u.onerror=(event)=>{if(['canceled','interrupted'].includes(event.error))return;$('notice').textContent='German audio is unavailable. Check your device speech settings.'};speechSynthesis.cancel();speechSynthesis.speak(u)}function rate(r){if(!deck[idx])return;ratings[deck[idx].id]=r;try{localStorage.setItem('worttrainer-v1',JSON.stringify(ratings))}catch{}if($('mode').value!=='all')reset();else step(1)}$('level').onchange=$('mode').onchange=$('shuffle').onclick=reset;$('reveal').onclick=reveal;$('speak').onclick=()=>speak();$('speakSentence').onclick=()=>speak(true);$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);$('known').onclick=()=>rate('known');$('again').onclick=()=>rate('review');document.addEventListener('keydown',e=>{if(/BUTTON|SELECT|INPUT/.test(document.activeElement.tagName))return;if(e.code==='Space'){e.preventDefault();reveal()}if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key.toLowerCase()==='l')speak()});reset();
+const sourceURL='https://raw.githubusercontent.com/hasharmujahid/deutsch-karten/main/out/german_vocab_a1_c2.csv';
+function parseCSV(text){let rows=[],row=[],field='',quoted=false;for(let i=0;i<text.length;i++){let c=text[i];if(quoted){if(c==='"'){if(text[i+1]==='"'){field+='"';i++}else quoted=false}else field+=c}else if(c==='"'&&field===''){quoted=true}else if(c===','){row.push(field);field=''}else if(c==='\n'){row.push(field.replace(/\r$/,''));rows.push(row);row=[];field=''}else field+=c}if(field||row.length){row.push(field.replace(/\r$/,''));rows.push(row)}return rows}
+function importCSV(text){const rows=parseCSV(text),header=rows.shift().map(x=>x.replace(/^\uFEFF/,''));const col=k=>header.indexOf(k);if(['word','english','level'].some(k=>col(k)<0))throw Error('Unexpected CSV columns');const seen=new Set(),newWords=[];for(const r of rows){const get=k=>(r[col(k)]||'').trim();let level=get('level'),word=get('word'),en=get('english'),article=get('article');if(!['A1','A2','B1','B2'].includes(level)||!word||!en)continue;const de=article&&!word.startsWith(article+' ')?article+' '+word:word;const key=de.normalize('NFC');if(seen.has(key))continue;seen.add(key);newWords.push({id:'full:'+key,level,de,en,plural:get('plural'),example_de:get('example_de'),example_en:get('example_en')})}if(newWords.length<3000)throw Error('Only '+newWords.length+' distinct eligible cards; at least 3,000 required.');words=newWords;try{localStorage.setItem('worttrainer-full-v3-sentences',JSON.stringify(words))}catch{}fullReady();}
+function fullReady(){const counts=['A1','A2','B1','B2'].map(l=>l+': '+words.filter(w=>w.level===l).length).join(' · ');$('edition').textContent='Full collection';$('loadstatus').textContent=words.length+' distinct cards loaded · '+counts+' · '+words.filter(w=>w.example_de&&w.example_en).length+' bilingual examples';reset()}
+async function loadFull(){ $('loadstatus').textContent='Downloading vocabulary…';$('loadfull').disabled=true;try{const response=await fetch(sourceURL);if(!response.ok)throw Error('Download failed');importCSV(await response.text())}catch(e){$('loadstatus').textContent='Automatic import failed: '+e.message+'. Download and select the CSV manually.'}finally{$('loadfull').disabled=false}}
+$('loadfull').onclick=loadFull;$('csv').onchange=async()=>{try{const file=$('csv').files[0];if(file)importCSV(await file.text())}catch(e){$('loadstatus').textContent='Import failed: '+e.message}};
+try{const cached=JSON.parse(localStorage.getItem('worttrainer-full-v3-sentences')||'null');if(Array.isArray(cached)&&cached.length>=3000){words=cached;fullReady()}else loadFull()}catch{loadFull()}
+</script></html>
+
+<script>if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("./sw.js").catch(console.warn)}</script>
